@@ -33,7 +33,7 @@ fi
 steps="$1"
 shift
 
-if [[ ! "$steps" =~ ^[0-9]+$ ]] || (( steps <= 0 )); then
+if [[ ! "$steps" =~ ^[1-9][0-9]*$ ]]; then
     echo "Error: <steps> must be a positive integer greater than 0 (got: '$steps')." >&2
     exit 1
 fi

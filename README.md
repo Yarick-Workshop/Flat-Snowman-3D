@@ -35,7 +35,7 @@ There are the following options to get a colored model:
 
 ## Render Animation
 
-Use [render-animation.sh](render-animation.sh) to render a sequence of PNG frames sweeping `$t` from `0` to `1` and back to `0` across `<steps>` frames for creating a GIF or video:
+Use [render-animation.sh](render-animation.sh) to render a sequence of PNG frames sweeping `$t` across `[0, 1)` (one seamless mood cycle, matching OpenSCAD's `View -> Animate`) over `<steps>` frames for creating a GIF or video:
 
 ```bash
 ./render-animation.sh <steps> [output_dir] [openscad_args...]

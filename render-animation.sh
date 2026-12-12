@@ -5,7 +5,7 @@ usage() {
     cat <<EOF
 Usage: $(basename "$0") <steps> [output_dir] [openscad_args...]
 
-Render Snowman-Main.scad across \$t from 0 -> 1 -> 0.
+Render Snowman-Main.scad across \$t in [0, 1) (one seamless mood cycle).
 
 Arguments:
   steps          Positive integer number of frames (must be > 0)
@@ -90,28 +90,19 @@ camera_args=(
 )
 
 for (( i = 0; i < steps; i++ )); do
-    if (( steps == 1 )); then
-        t_val="0.000000"
-    else
-        t_val="$(awk -v i="$i" -v n="$steps" 'BEGIN {
-            u = i / (n - 1);
-            d = 2 * u - 1;
-            if (d < 0) d = -d;
-            printf "%.6f", 1 - d;
-        }')"
-    fi
+    t_val="$(LC_NUMERIC=C awk -v i="$i" -v n="$steps" 'BEGIN { printf "%.6f", i / n; }')"
 
     printf -v frame_name "frame_%0*d.png" "$pad_width" "$i"
     output_file="${output_dir}/${frame_name}"
 
-    echo "Rendering [${i}/${steps}] \$t=${t_val} -> ${output_file}"
+    echo "Rendering [$(( i + 1 ))/${steps}] \$t=${t_val} -> ${output_file}"
 
+    # OpenSCAD 2021.01 ignores -D '$t=...', so pass the evaluated mood directly
     openscad \
         -o "$output_file" \
         -D 'preview_mode="normal"' \
         -D 'drawing_animate_mood=false' \
         -D "drawing_mood=cos(360*${t_val})" \
-        -D "\$t=${t_val}" \
         --imgsize="$img_size" \
         --colorscheme="$colorscheme" \
         "${camera_args[@]}" \

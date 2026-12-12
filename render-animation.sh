@@ -14,7 +14,7 @@ Arguments:
                  (e.g. -D rounding_chamfer=true)
 
 Environment variables:
-  IMG_SIZE       Output PNG resolution as W,H (default: 1024,1024)
+  IMG_SIZE       Output PNG resolution as W,H (default: 1080,1920)
   COLORSCHEME    OpenSCAD colorscheme (default: DeepOcean)
 EOF
 }
@@ -57,7 +57,7 @@ if [[ ! -f "$scad_file" ]]; then
     exit 1
 fi
 
-img_size="${IMG_SIZE:-1024,1024}"
+img_size="${IMG_SIZE:-1080,1920}"
 colorscheme="${COLORSCHEME:-DeepOcean}"
 
 if [[ -e "$output_dir" ]]; then

@@ -46,7 +46,7 @@ Use [render-animation.sh](render-animation.sh) to render a sequence of PNG frame
 * `openscad_args` — optional extra OpenSCAD CLI arguments (for example, `-D rounding_chamfer=true`).
 
 Optional environment variables:
-* `IMG_SIZE` — PNG dimensions as `W,H` (default: `1024,1024`).
+* `IMG_SIZE` — PNG dimensions as `W,H` (default: `1080,1920`).
 * `COLORSCHEME` — OpenSCAD colorscheme (default: `DeepOcean`).
 
 Example (36 frames with chamfers enabled):

@@ -38,8 +38,9 @@ if [[ ! "$steps" =~ ^[0-9]+$ ]] || (( steps <= 0 )); then
     exit 1
 fi
 
-output_dir="${1:-renders}"
-if [[ $# -ge 1 ]]; then
+output_dir="renders"
+if [[ $# -ge 1 && "$1" != -* ]]; then
+    output_dir="${1:-renders}"
     shift
 fi
 
@@ -64,12 +65,12 @@ if [[ -e "$output_dir" ]]; then
         echo "Error: '$output_dir' exists and is not a directory." >&2
         exit 1
     fi
-    if [[ -n "$(ls -A "$output_dir")" ]]; then
+    if [[ -n "$(ls -A -- "$output_dir")" ]]; then
         echo "Error: destination folder '$output_dir' is not empty. Please use an empty folder to prevent unexpected overwriting." >&2
         exit 1
     fi
 else
-    mkdir -p "$output_dir"
+    mkdir -p -- "$output_dir"
 fi
 
 pad_width=${#steps}

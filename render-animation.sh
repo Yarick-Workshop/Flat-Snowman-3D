@@ -79,17 +79,30 @@ if (( pad_width < 4 )); then
     pad_width=4
 fi
 
+has_arg() {
+    local flag="$1"
+    shift
+    local arg
+    for arg in "$@"; do
+        if [[ "$arg" == "$flag" || "$arg" == "${flag}="* ]]; then
+            return 0
+        fi
+    done
+    return 1
+}
+
 # Camera orientation:
 # - rz=270 stands the snowman upright (+X head at top, base at bottom)
 # - ry=12, rx=-10 angles the camera slightly to the right and from above (top)
 #   so the snowman faces the camera with 3D depth visible on the right/top
 # - --autocenter --viewall ensures the entire snowman fits inside the frame
-camera_args=(
-    "--autocenter"
-    "--viewall"
-    "--projection=p"
-    "--camera=0,0,0,-10,12,270,0"
-)
+default_args=("-D" 'preview_mode="normal"')
+has_arg "--imgsize" "$@" || default_args+=("--imgsize=${img_size}")
+has_arg "--colorscheme" "$@" || default_args+=("--colorscheme=${colorscheme}")
+has_arg "--autocenter" "$@" || default_args+=("--autocenter")
+has_arg "--viewall" "$@" || default_args+=("--viewall")
+has_arg "--projection" "$@" || default_args+=("--projection=p")
+has_arg "--camera" "$@" || default_args+=("--camera=0,0,0,-10,12,270,0")
 
 for (( i = 0; i < steps; i++ )); do
     t_val="$(LC_NUMERIC=C awk -v i="$i" -v n="$steps" 'BEGIN { printf "%.6f", i / n; }')"
@@ -102,13 +115,10 @@ for (( i = 0; i < steps; i++ )); do
     # OpenSCAD 2021.01 ignores -D '$t=...', so pass the evaluated mood directly
     openscad \
         -o "$output_file" \
-        -D 'preview_mode="normal"' \
+        "${default_args[@]}" \
+        "$@" \
         -D 'drawing_animate_mood=false' \
         -D "drawing_mood=cos(360*${t_val})" \
-        --imgsize="$img_size" \
-        --colorscheme="$colorscheme" \
-        "${camera_args[@]}" \
-        "$@" \
         "$scad_file"
 done
 

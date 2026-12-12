@@ -21,7 +21,7 @@ The 3D model was designed to be produced on a 3D printer. It is easy to print an
 ## HOWTO
 ⚠️ Before assembling read the topic to the bottom!
 
-This 3D model is highly customizable. So you can configure it for you needs.
+This 3D model is highly customizable. So you can configure it for you needs. Open [Snowman-Main.scad](Snowman-Main.scad) in OpenSCAD to customize and render the model ([Snowman-Library.scad](Snowman-Library.scad) and [Geometry-Helpers.scad](Geometry-Helpers.scad) are module-only libraries and will show an empty preview if opened directly).
 
 If you do not need any customizations and would only like to have the same **Snowman Christmas tree decoration**  as I have – you can download prerendered STL files: 
  * https://t.me/YarickWorkshop/581 - with chamfers;

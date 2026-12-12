@@ -73,7 +73,8 @@ else
     mkdir -p -- "$output_dir"
 fi
 
-pad_width=${#steps}
+max_index=$(( steps - 1 ))
+pad_width=${#max_index}
 if (( pad_width < 4 )); then
     pad_width=4
 fi

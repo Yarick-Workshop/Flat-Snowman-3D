@@ -34,7 +34,8 @@ preview_mode = "normal"; // [normal:Normal Snowman, mood_trio:Mood Trio - Bad/No
 preview_mesh_resolution = 360; // [3:1:720]
 
 /* [Hidden] */
-assert(preview_mesh_resolution >= 3, "preview_mesh_resolution must be >= 3");
+assert(is_bool(drawing_animate_mood), "drawing_animate_mood must be a boolean");
+assert(is_num(preview_mesh_resolution) && preview_mesh_resolution >= 3, "preview_mesh_resolution must be >= 3");
 $fn = preview_mesh_resolution;
 drawing_mood_calculated = drawing_animate_mood
     ? cos(360 * $t)

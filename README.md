@@ -23,6 +23,12 @@ The 3D model was designed to be produced on a 3D printer. It is easy to print an
 
 This 3D model is highly customizable. So you can configure it for you needs. Open [Snowman-Main.scad](Snowman-Main.scad) in OpenSCAD to customize and render the model ([Snowman-Library.scad](Snowman-Library.scad) and [Geometry-Helpers.scad](Geometry-Helpers.scad) are module-only libraries and will show an empty preview if opened directly).
 
+### Choosing the Snowman's Mood 😊
+Your snowman doesn't always have to wear the same expression — you can set its mood right in OpenSCAD's **Customizer** panel (`Window -> Customizer` if it isn't visible):
+* **Set a mood:** Open the **Drawing** section and adjust **`drawing_mood`** anywhere from `-1` (grumpy/frowning) through `0` (neutral) to `1` (happy/smiling).
+* **Compare moods side by side:** In the **Preview** section, set **`preview_mode`** to **Mood Trio - Bad/Normal/Good** (`mood_trio`) to see all three expressions together. Just remember to switch it back to **Normal Snowman** (`normal`) before exporting your STL.
+* **Watch it animate:** Tick **`drawing_animate_mood`** in the **Drawing** section and use OpenSCAD's `View -> Animate` to see the expression transition smoothly.
+
 If you do not need any customizations and would only like to have the same **Snowman Christmas tree decoration**  as I have – you can download prerendered STL files: 
  * https://t.me/YarickWorkshop/581 - with chamfers;
  * https://t.me/YarickWorkshop/582 - angular version;

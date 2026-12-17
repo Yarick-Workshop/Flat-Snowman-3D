@@ -76,6 +76,10 @@ ffmpeg -framerate 15 -i renders/frame_%04d.png -c:v libx264 -pix_fmt yuv420p sno
 ffmpeg -framerate 15 -i renders/frame_%04d.png -vf "split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse" snowman.gif
 ```
 
+## Support
+If you like this project and would like to support my work:
+  - Patreon: https://www.patreon.com/YarickWorkshop
+
 ## Contact me
 To follow the progress go to my channels:
   - Telegram: https://t.me/YarickWorkshop/580

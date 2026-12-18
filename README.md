@@ -30,7 +30,7 @@ Your snowman doesn't always have to wear the same expression — you can set its
 * **Watch it animate:** Tick **`drawing_animate_mood`** in the **Drawing** section and use OpenSCAD's `View -> Animate` to see the expression transition smoothly.
 
 If you do not need any customizations and would only like to have the same **Snowman Christmas tree decoration**  as I have – you can download prerendered STL files: 
- * https://www.thingiverse.com/thing:7453449 - v2 with moods (sad, serious, smiling; flat & chamfered; smooth & low-poly);
+ * v2 with moods — 12 pre-rendered STLs (sad, serious, smiling; flat & chamfered; smooth & low-poly): https://www.thingiverse.com/thing:7453449, https://t.me/YarickWorkshop/859, https://t.me/YarickWorkshop/860;
  * https://www.thingiverse.com/thing:6894562 - v1 (classic smiling snowman, both options);
  * https://t.me/YarickWorkshop/581 - v1 with chamfers;
  * https://t.me/YarickWorkshop/582 - v1 angular version.
@@ -82,7 +82,7 @@ If you like this project and would like to support my work:
 
 ## Contact me
 To follow the progress go to my channels:
-  - Telegram: https://t.me/YarickWorkshop/580
+  - Telegram: https://t.me/YarickWorkshop/870
   - YouTube: https://www.youtube.com/@yarick-workshop
 
 Yeah, they both are in Russian, but **if you have any questions** – contact me in either Telegram channel (see above) or Mail: techno.man.983@gmail.com. I can communicate in English without any problems. 
